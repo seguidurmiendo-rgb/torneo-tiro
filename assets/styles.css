@@ -82,7 +82,7 @@ body {
   background-color: var(--bg-alabaster);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -3243,56 +3243,76 @@ button[data-month-idx].is-selected {
    -------------------------------------------------------------------------- */
 @media (min-width: 861px) and (max-width: 1480px), (min-width: 861px) and (max-height: 830px) {
   :root {
-    --header-height: 54px;
+    --header-height: 48px;
   }
 
   html {
-    font-size: 13.5px;
+    font-size: 12px;
   }
 
   .header-inner,
   .section-container,
   .footer-inner {
-    width: min(980px, calc(100% - 3rem));
+    width: min(880px, calc(100% - 3rem));
   }
 
   .brand-crest {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
   }
 
-  /* Hero compacto (entra íntegro junto al header dentro de ~640 px de alto) */
+  .brand-text span,
+  .brand-text small,
+  .brand-sub {
+    font-size: 0.84rem;
+  }
+
+  #navLinks a,
+  .nav-links a,
+  .nav-link {
+    font-size: 0.92rem;
+    padding: 0.35rem 0.6rem;
+  }
+
+  .status-badge {
+    font-size: 0.84rem;
+    padding: 0.24rem 0.65rem;
+  }
+
+  /* Hero compacto (objetivo <= 420 px con header incluido en 1366x595) */
   #hero,
   .hero {
-    padding: 1.35rem 0 1.55rem;
+    padding: 0.85rem 0 1rem;
   }
 
   .hero-header,
   .hero-content {
-    gap: 0.55rem;
+    gap: 0.45rem;
   }
 
   .hero-crest-frame {
-    width: 84px;
-    height: 84px;
-    padding: 4px;
-    margin-bottom: 0.1rem;
+    width: 66px;
+    height: 66px;
+    padding: 3px;
+    margin-bottom: 0;
   }
 
-  .hero-eyebrow {
-    font-size: 0.72rem;
+  .hero-eyebrow,
+  .section-kicker,
+  .section-eyebrow {
+    font-size: 0.84rem;
   }
 
   .hero-title {
-    font-size: clamp(1.9rem, 2.9vw, 2.45rem);
-    line-height: 1.06;
+    font-size: clamp(1.75rem, 2.35vw, 2.2rem);
+    line-height: 1.05;
   }
 
   .hero-subtitle {
-    font-size: 0.92rem;
-    line-height: 1.48;
-    max-width: 60ch;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    max-width: 62ch;
   }
 
   #modalityStrip,
@@ -3303,160 +3323,209 @@ button[data-month-idx].is-selected {
 
   .modality-pill,
   #modalityStrip > * {
-    padding: 0.3rem 0.75rem;
-    font-size: 0.73rem;
+    padding: 0.26rem 0.68rem;
+    font-size: 0.84rem;
   }
 
   #heroKpis {
-    margin-top: 0.85rem;
-    gap: 0.75rem;
+    margin-top: 0.65rem;
+    gap: 0.65rem;
   }
 
   .kpi-card {
-    padding: 0.75rem 0.95rem;
-    gap: 0.2rem;
+    padding: 0.58rem 0.8rem;
+    gap: 0.16rem;
+  }
+
+  .kpi-label {
+    font-size: 0.84rem;
   }
 
   .kpi-value {
-    font-size: 1.4rem;
+    font-size: 1.32rem;
+  }
+
+  .kpi-sub {
+    font-size: 0.86rem;
   }
 
   /* Secciones, Podio y Foto Podio proporcionados */
   .section {
-    padding: 2.3rem 0;
+    padding: 1.65rem 0;
   }
 
   .section-head {
-    margin-bottom: 1.4rem;
-    gap: 0.35rem;
+    margin-bottom: 1rem;
+    gap: 0.28rem;
   }
 
   .section-title {
-    font-size: clamp(1.65rem, 2.4vw, 2.05rem);
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
   }
 
   .section-desc {
-    font-size: 0.92rem;
+    font-size: 0.96rem;
   }
 
   #podiumStage {
-    gap: 1.05rem;
-    padding-top: 0.85rem;
+    gap: 0.85rem;
+    padding-top: 0.6rem;
   }
 
   .podium-card--first {
-    min-height: 392px;
-    transform: translateY(-12px);
+    min-height: 315px;
+    transform: translateY(-10px);
   }
 
   .podium-card--first:hover {
-    transform: translateY(-15px);
+    transform: translateY(-13px);
   }
 
   .podium-card--second {
-    min-height: 350px;
+    min-height: 280px;
   }
 
   .podium-card--third {
-    min-height: 332px;
+    min-height: 266px;
   }
 
   .podium-rank-band {
-    padding: 0.62rem 1rem;
+    padding: 0.48rem 0.85rem;
+  }
+
+  .podium-medal {
+    font-size: 0.86rem;
+    min-height: 26px;
+    padding: 0.22rem 0.68rem;
+  }
+
+  .podium-pos,
+  .podium-score-unit,
+  .podium-meta-item {
+    font-size: 0.84rem;
   }
 
   .podium-card > .podium-name,
   .podium-card > .podium-weapon,
   .podium-card > .podium-meta-row {
-    padding-inline: 1.05rem;
+    padding-inline: 0.88rem;
   }
 
   .podium-name {
-    margin-top: 0.8rem;
-    font-size: 1.38rem;
+    margin-top: 0.55rem;
+    font-size: 1.25rem;
   }
 
   .podium-weapon {
-    font-size: 0.83rem;
+    font-size: 0.86rem;
   }
 
   .podium-score {
-    margin: 0.75rem 1.05rem 0;
-    padding: 0.62rem 0.85rem;
+    margin: 0.55rem 0.88rem 0;
+    padding: 0.48rem 0.7rem;
   }
 
   .podium-score-num {
-    font-size: 1.85rem;
+    font-size: 1.62rem;
   }
 
   .podium-meta-row {
-    margin-top: 0.72rem;
-    padding-top: 0.65rem;
-    padding-bottom: 0.7rem;
+    margin-top: 0.52rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.55rem;
   }
 
   .podium-actions {
-    padding: 0 1.05rem 0.95rem;
-    gap: 0.4rem;
+    padding: 0 0.88rem 0.78rem;
+    gap: 0.32rem;
   }
 
   .btn-podium-detail {
-    margin: auto 1.05rem 0.4rem;
-    padding: 0.52rem 0.85rem;
-    font-size: 0.81rem;
+    margin: auto 0.88rem 0.32rem;
+    padding: 0.44rem 0.72rem;
+    font-size: 0.86rem;
   }
 
   .btn-podium-compare {
-    margin: 0 1.05rem 0.95rem;
-    padding: 0.46rem 0.85rem;
-    font-size: 0.79rem;
+    margin: 0 0.88rem 0.78rem;
+    padding: 0.38rem 0.72rem;
+    font-size: 0.84rem;
   }
 
   .podium-actions .btn-podium-detail {
     margin: 0;
-    padding: 0.52rem 0.85rem;
+    padding: 0.44rem 0.72rem;
   }
 
   .podium-actions .btn-podium-compare {
     margin: 0;
-    padding: 0.46rem 0.85rem;
+    padding: 0.38rem 0.72rem;
   }
 
   .featured-photo-card {
-    max-width: 900px;
+    max-width: 740px;
     margin-inline: auto;
-    grid-template-columns: minmax(220px, 295px) minmax(0, 1fr);
+    grid-template-columns: minmax(175px, 225px) minmax(0, 1fr);
   }
 
-  /* Telemetría, Comparador, Tabla, Foto Cierre y Modales */
+  .photo-zoom-badge,
+  .photo-tag {
+    font-size: 0.84rem;
+  }
+
+  /* Telemetría, Comparador, Tabla, Foto Cierre y Modales (piso legible >= 0.84rem / 10px) */
   #statsGrid {
-    gap: 0.9rem;
+    gap: 0.7rem;
   }
 
   .stat-card {
-    padding: 0.95rem 1rem;
+    padding: 0.72rem 0.85rem;
+  }
+
+  .stat-eyebrow {
+    font-size: 0.84rem;
   }
 
   .stat-value {
-    font-size: 1.52rem;
+    font-size: 1.38rem;
   }
 
   .stat-winner {
-    font-size: 1.16rem;
+    font-size: 1.08rem;
+  }
+
+  .stat-detail {
+    font-size: 0.88rem;
   }
 
   .telemetry-card {
-    padding: 1.15rem 1.35rem;
+    padding: 0.9rem 1.1rem;
   }
 
   .target-lab-grid {
-    grid-template-columns: minmax(235px, 305px) minmax(0, 1fr);
-    gap: 1.35rem;
+    grid-template-columns: minmax(195px, 235px) minmax(0, 1fr);
+    gap: 1rem;
   }
 
   #targetSvgWrap {
-    max-width: 240px;
-    padding: 0.45rem;
+    max-width: 205px;
+    padding: 0.35rem;
+  }
+
+  .target-z0-pill,
+  .target-reset-btn {
+    font-size: 0.86rem;
+    min-height: 32px;
+    padding: 0.32rem 0.78rem;
+  }
+
+  .target-readout-kpi span,
+  .readout-stat span {
+    font-size: 0.84rem;
+  }
+
+  .target-readout-note {
+    font-size: 0.86rem;
   }
 
   #globalZonesBars {
@@ -3464,97 +3533,174 @@ button[data-month-idx].is-selected {
   }
 
   .global-zone-row {
-    padding: 0.22rem 0.45rem;
-    gap: 0.5rem;
+    grid-template-columns: 50px minmax(0, 1fr) 54px 68px;
+    padding: 0.18rem 0.4rem;
+    gap: 0.45rem;
+  }
+
+  .global-zone-row .zone-label,
+  .global-zone-row .global-zone-label,
+  .zone-pct {
+    font-size: 0.86rem;
+  }
+
+  .zone-hits {
+    font-size: 0.84rem;
   }
 
   .zone-bar-track {
-    height: 9px;
+    height: 8px;
   }
 
   #monthlyTrendChart {
-    max-width: 880px;
+    max-width: 740px;
     margin-inline: auto;
-    padding: 0.65rem 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .monthly-legend {
+    font-size: 0.86rem;
+  }
+
+  .month-chip,
+  button[data-month-idx],
+  .monthly-detail-badge,
+  .monthly-detail-label {
+    font-size: 0.84rem;
+  }
+
+  .consistency-meta,
+  .range-minmax,
+  .sigma-badge,
+  .weapon-card-meta,
+  .weapon-models {
+    font-size: 0.84rem;
   }
 
   .compare-presets {
     margin-bottom: 0.85rem;
   }
 
+  .preset-pill {
+    font-size: 0.86rem;
+    padding: 0.4rem 0.9rem;
+  }
+
   .compare-controls {
-    padding: 0.7rem 0.9rem;
-    margin-bottom: 0.85rem;
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .compare-select-group label,
+  .compare-metrics-head,
+  .compare-metric-label {
+    font-size: 0.84rem;
   }
 
   .compare-select-group select,
   #compareSwapBtn {
-    min-height: 38px;
+    min-height: 34px;
+    font-size: 0.9rem;
   }
 
   #compareChartWrap,
   #compareMetricsWrap {
-    padding: 0.9rem 1.05rem;
+    padding: 0.75rem 0.9rem;
   }
 
   .compare-metric-row {
     padding: 0.36rem 0.55rem;
   }
 
-  .ranking-table td {
-    padding: 0.62rem 0.72rem;
+  .filter-pill,
+  #resultsCount,
+  .btn-tie-compare {
+    font-size: 0.86rem;
   }
 
   .ranking-table thead th {
-    padding: 0.68rem 0.72rem;
+    padding: 0.52rem 0.58rem;
+    font-size: 0.84rem;
+  }
+
+  .ranking-table td {
+    padding: 0.44rem 0.58rem;
+    font-size: 0.92rem;
+  }
+
+  .pos-badge {
+    min-width: 36px;
+    height: 26px;
+    font-size: 0.84rem;
+  }
+
+  .tie-pill,
+  .caliber-tag,
+  .btn-row-detail,
+  .col-score span {
+    font-size: 0.84rem;
   }
 
   .closing-photo-card {
-    max-width: 660px;
+    max-width: 500px;
   }
 
   .closing-photo-caption {
-    padding: 0.8rem 1.2rem;
-    gap: 0.28rem;
+    padding: 0.65rem 1rem;
+    gap: 0.2rem;
   }
 
   .closing-photo-caption h3,
   #closingPhotoTitle {
-    font-size: clamp(1.3rem, 1.8vw, 1.62rem);
+    font-size: clamp(1.22rem, 1.65vw, 1.48rem);
   }
 
   .closing-photo-caption p,
   #closingPhotoDesc {
-    font-size: 0.88rem;
-    line-height: 1.48;
+    font-size: 0.9rem;
+    line-height: 1.42;
   }
 
   .modal-dialog {
-    max-width: 680px;
-    max-height: 92vh;
-    padding: 1.1rem 1.35rem;
+    max-width: 600px;
+    max-height: 90vh;
+    padding: 0.95rem 1.15rem;
+  }
+
+  #modalRankBadge,
+  .modal-kpi-label,
+  .modal-monthly-table thead th,
+  .month-note,
+  #lightboxTag,
+  #lightboxCounter {
+    font-size: 0.84rem;
+  }
+
+  #modalCompareBtn,
+  .btn-modal-compare {
+    font-size: 0.88rem;
   }
 
   #lightboxImg {
-    max-height: 64vh;
+    max-height: 58vh;
   }
 }
 
 @media (max-width: 1024px) {
   .header-inner {
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   #navLinks a,
   .nav-links a,
   .nav-link {
-    padding: 0.4rem 0.56rem;
-    font-size: 0.83rem;
+    padding: 0.36rem 0.48rem;
+    font-size: 0.86rem;
   }
 
   .status-badge {
-    font-size: 0.7rem;
-    padding: 0.28rem 0.65rem;
+    font-size: 0.84rem;
+    padding: 0.24rem 0.58rem;
   }
 
   #heroKpis {
