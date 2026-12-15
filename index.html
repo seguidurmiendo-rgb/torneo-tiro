@@ -1,1609 +1,339 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Club SITAS - Torneo Anual de Tiro</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Orbitron:wght@400;700&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            --primary: #d4af37;
-            /* Gold */
-            --primary-glow: rgba(212, 175, 55, 0.3);
-            --secondary: #121212;
-            --accent: #ff4d4d;
-            --text: #ffffff;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --bg-gradient: radial-gradient(circle at top right, #1a1a2e, #121212);
-
-            --gold: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            --silver: linear-gradient(135deg, #70706f, #e9e9e9, #8d8d8c, #dbdbdb, #70706f);
-            --bronze: linear-gradient(135deg, #804a00, #f0a04b, #ae6a1d, #f0a04b, #804a00);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        body {
-            background: var(--bg-gradient);
-            color: var(--text);
-            min-height: 100vh;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulseGlow {
-            0% {
-                box-shadow: 0 0 5px var(--primary-glow);
-            }
-
-            50% {
-                box-shadow: 0 0 20px var(--primary-glow);
-            }
-
-            100% {
-                box-shadow: 0 0 5px var(--primary-glow);
-            }
-        }
-
-        header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 4rem 1rem;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
-        }
-
-        .header-main {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .header-logo {
-            height: 240px;
-            width: 240px;
-            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
-            border-radius: 50%;
-            clip-path: circle(38%);
-            object-fit: cover;
-        }
-
-        .header-line {
-            width: 3px;
-            height: 180px;
-            background: var(--gold);
-            box-shadow: 0 0 15px var(--primary-glow);
-            border-radius: 2px;
-        }
-
-        .header-brand {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 8vw, 4.5rem);
-            font-weight: 800;
-            letter-spacing: 8px;
-            text-transform: uppercase;
-            background: var(--gold);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-        }
-
-        .auth-bar {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: #000;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: #000;
-        }
-
-        /* Dashboard Ranking */
-        .ranking-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.5rem;
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        .card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            padding: 1.25rem;
-            border-radius: 16px;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        /* Card interactiva (la de gestión o la que antes se usaba en ranking) */
-        .card-interactive {
-            cursor: pointer;
-        }
-
-        .card-interactive:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Card estática (Podio) */
-        .card-static {
-            cursor: default;
-        }
-
-        .rank-number {
-            position: absolute;
-            top: -15px;
-            right: -5px;
-            font-size: 4.5rem;
-            opacity: 0.05;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .card:hover .rank-number {
-            opacity: 0.15;
-        }
-
-        .score-big {
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin: 0.5rem 0;
-            letter-spacing: -1px;
-        }
-
-        /* Leaderboard Table */
-        .ranking-table-container {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 1.5rem;
-            margin-bottom: 4rem;
-            overflow-x: auto;
-            backdrop-filter: blur(20px);
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-
-        .ranking-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 8px;
-        }
-
-        .ranking-table th {
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            padding: 1rem 1.5rem;
-            color: #666;
-            text-align: left;
-        }
-
-        .ranking-table td {
-            padding: 1.2rem 1.5rem;
-            background: rgba(255, 255, 255, 0.02);
-            font-size: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        .ranking-table tr:hover td {
-            background: rgba(212, 175, 55, 0.08);
-            color: #fff;
-        }
-
-        .ranking-table td:first-child {
-            border-radius: 12px 0 0 12px;
-            font-weight: 800;
-            width: 80px;
-            text-align: center;
-            font-family: 'Orbitron';
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .ranking-table td:last-child {
-            border-radius: 0 12px 12px 0;
-            text-align: right;
-            font-weight: 800;
-            font-size: 1.1rem;
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        /* Podium Classes for Table with Spans */
-        .podium-text {
-            display: inline-block;
-        }
-
-        .pos-1-text {
-            background: var(--gold);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .pos-2-text {
-            background: var(--silver);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .pos-3-text {
-            background: var(--bronze);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(15px);
-        }
-
-        .modal-content {
-            background: #1a1a1a;
-            padding: 3rem;
-            border-radius: 30px;
-            width: 95%;
-            max-width: 700px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: fadeIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        /* Form Controls */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            color: #aaa;
-        }
-
-        input,
-        select {
-            width: 100%;
-            padding: 0.8rem;
-            background: #2a2a2a;
-            border: 1px solid #444;
-            color: #fff;
-            border-radius: 4px;
-        }
-
-        /* Impact Zones Input */
-        .zones-input {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.5rem;
-        }
-
-        /* Stats Table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-
-        th,
-        td {
-            text-align: left;
-            padding: 1rem;
-            border-bottom: 1px solid #333;
-        }
-
-        th {
-            color: var(--primary);
-        }
-
-        .target-img {
-            width: 100%;
-            max-height: 300px;
-            object-fit: contain;
-            border-radius: 8px;
-            margin-top: 1rem;
-            border: 1px solid var(--glass-border);
-        }
-
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid var(--primary);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 2rem auto;
-            display: none;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            .container {
-                padding: 1rem;
-            }
-
-            header {
-                padding: 2rem 1rem;
-            }
-
-            header img {
-                height: 80px !important;
-            }
-
-            header h1 {
-                font-size: 1.5rem;
-            }
-
-            .header-main {
-                gap: 1rem;
-                flex-wrap: nowrap;
-                width: 100%;
-                justify-content: center;
-            }
-
-            .header-logo {
-                height: 100px;
-                width: 100px;
-            }
-
-            .header-line {
-                width: 2px;
-                height: 80px;
-            }
-
-            .header-brand {
-                font-size: 1.6rem;
-                letter-spacing: 2px;
-            }
-
-            .card {
-                padding: 1.2rem;
-                border-radius: 15px;
-            }
-
-            .score-big {
-                font-size: 2rem;
-            }
-
-            .rank-number {
-                font-size: 4rem;
-                top: -10px;
-            }
-
-            .ranking-table th,
-            .ranking-table td {
-                padding: 0.8rem 0.5rem;
-                font-size: 0.8rem;
-            }
-
-            .ranking-table td:first-child {
-                width: 50px;
-            }
-
-            .zones-input {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            footer {
-                text-align: center;
-                padding: 3rem 1rem;
-                opacity: 0.4;
-                font-size: 0.8rem;
-                letter-spacing: 1px;
-                text-transform: uppercase;
-                transition: opacity 0.3s ease;
-            }
-
-            footer:hover {
-                opacity: 0.8;
-            }
-        }
-
-        /* Estilos de Impresión */
-        @media print {
-            body {
-                background: #fff !important;
-                color: #000 !important;
-            }
-
-            .container,
-            header,
-            .auth-bar,
-            .btn,
-            .ranking-grid,
-            #rankingSection,
-            .modal,
-            footer {
-                display: none !important;
-            }
-
-            #printableReport {
-                display: block !important;
-                padding: 2rem;
-                color: #000 !important;
-            }
-
-            .print-table {
-                width: 100%;
-                border-collapse: collapse;
-                margin-top: 2rem;
-            }
-
-            .print-table th,
-            .print-table td {
-                border: 1px solid #ddd;
-                padding: 12px;
-                text-align: left;
-                color: #000 !important;
-            }
-
-            .print-title {
-                text-align: center;
-                margin-bottom: 2rem;
-                font-family: 'Orbitron', serif;
-                text-transform: uppercase;
-                border-bottom: 2px solid #000;
-                padding-bottom: 1rem;
-            }
-
-            .print-footer {
-                margin-top: 3rem;
-                font-size: 0.8rem;
-                text-align: right;
-                border-top: 1px solid #ddd;
-                padding-top: 1rem;
-            }
-        }
-
-        #printableReport {
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Archivo oficial de cierre de temporada del Torneo Anual de Tiro Deportivo Club SITAS 2026 (marzo – noviembre de 2026). Modalidad 15 metros, 10 disparos en 1 minuto, calibre 9 mm. Resultados definitivos, laboratorio balístico y comparador técnico de los 28 participantes.">
+  <title>Club SITAS — Torneo Anual de Tiro Deportivo 2026</title>
+  <link rel="icon" type="image/jpeg" href="club-sitas-white.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#mainContent">Saltar al contenido</a>
 
-    <header>
-        <div class="header-main">
-            <img src="club-sitas-white.jpeg" alt="Club SITAS" class="header-logo">
-            <div class="header-line"></div>
-            <div class="header-brand">Club SITAS</div>
-        </div>
-        <h1
-            style="font-family: 'Orbitron', sans-serif; font-size: clamp(1.2rem, 3vw, 2rem); letter-spacing: 4px; text-transform: uppercase; background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-top: 0;">
-            Torneo Anual de Tiradores</h1>
-    </header>
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#hero">
+        <span class="brand-crest">
+          <img src="club-sitas-white.jpeg" alt="Escudo Club SITAS">
+        </span>
+        <span class="brand-text">
+          <strong>Club SITAS</strong>
+          <span>Torneo Anual · 2026</span>
+        </span>
+      </a>
 
-    <div class="container">
-        <div class="auth-bar">
-            <button class="btn btn-outline" id="btnReporte">📇 Imprimir Reporte</button>
-            <button class="btn btn-primary" id="btnAdmin">Panel Comisario</button>
-        </div>
+      <nav id="navLinks" class="nav-links" aria-label="Navegación principal">
+        <a href="#podio">Podio</a>
+        <a href="#telemetria">Telemetría</a>
+        <a href="#comparador">Comparador</a>
+        <a href="#posiciones">Posiciones</a>
+        <a href="#cierre">Cierre</a>
+      </nav>
 
-        <section id="rankingSection">
-            <h2
-                style="margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; font-family: 'Orbitron'; font-size: 1.2rem; background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
-                🏆 Podio de Honor
-            </h2>
-            <div id="loader" class="loader"></div>
+      <span class="status-badge">Edición 2026 Finalizada</span>
 
-            <div id="podiumGrid" class="ranking-grid" style="margin-bottom: 4rem;">
-                <!-- Solo Top 3 -->
-            </div>
-
-            <h2 style="margin-bottom: 2rem; font-family: 'Orbitron'; font-size: 1.2rem; opacity: 0.8;">
-                📊 Tabla de Posiciones
-            </h2>
-            <div id="rankingTableContainer" class="ranking-table-container" style="display: none;">
-                <table class="ranking-table">
-                    <thead>
-                        <tr>
-                            <th>Pos</th>
-                            <th>Tirador</th>
-                            <th>Calibre</th>
-                            <th style="text-align: right;">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rankingTableBody">
-                        <!-- Dinámico Todos -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
+  </header>
 
-    <!-- Modal Detalle Tirador -->
-    <div id="modalDetalle" class="modal">
-        <div class="modal-content">
-            <h2 id="detNombre">Cargando...</h2>
-            <p id="detDNI" style="color: #888; margin-bottom: 1.5rem;"></p>
+  <main id="mainContent">
+    <section id="hero" class="hero">
+      <div class="hero-target-bg" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <circle cx="300" cy="300" r="275" stroke-width="1.5"></circle>
+          <circle cx="300" cy="300" r="230" stroke-width="1.2"></circle>
+          <circle cx="300" cy="300" r="185" stroke-width="1.2"></circle>
+          <circle cx="300" cy="300" r="140" stroke-width="1.2"></circle>
+          <circle cx="300" cy="300" r="95" stroke-width="1.4"></circle>
+          <circle cx="300" cy="300" r="50" stroke-width="1.5"></circle>
+          <circle cx="300" cy="300" r="18" stroke-width="1.8"></circle>
+          <line x1="300" y1="10" x2="300" y2="265" stroke-width="1.2"></line>
+          <line x1="300" y1="335" x2="300" y2="590" stroke-width="1.2"></line>
+          <line x1="10" y1="300" x2="265" y2="300" stroke-width="1.2"></line>
+          <line x1="335" y1="300" x2="590" y2="300" stroke-width="1.2"></line>
+        </svg>
+      </div>
 
-            <div id="detHistorial">
-                <!-- Tabla de puntajes mensuales -->
-            </div>
+      <div class="section-container hero-inner">
+        <div class="hero-header">
+          <div class="hero-crest-frame">
+            <img src="club-sitas-white.jpeg" alt="Escudo Società Italiana di Tiro a Segno">
+          </div>
+          <p class="hero-eyebrow">Società Italiana di Tiro a Segno · Buenos Aires</p>
+          <h1 class="hero-title">Torneo Anual de Tiro Deportivo <span>2026</span></h1>
+          <p class="hero-subtitle">Archivo oficial de cierre de temporada (marzo – noviembre de 2026). Resultados definitivos de los 28 participantes, laboratorio balístico de precisión y comparador mano a mano del campeonato.</p>
 
-            <button class="btn btn-outline" onclick="cerrarModal('modalDetalle')"
-                style="margin-top: 2rem; width: 100%;">Volver</button>
+          <div id="modalityStrip" class="modality-strip" aria-label="Especificaciones reglamentarias del certamen">
+            <span class="modality-pill">15 Metros · Distancia oficial</span>
+            <span class="modality-pill">10 Disparos / 1 Minuto · 6,0 s/tiro</span>
+            <span class="modality-pill">Calibre 9 mm · Grueso calibre</span>
+            <span class="modality-pill">9 Fechas · Marzo a Noviembre</span>
+          </div>
+
+          <div id="heroKpis" aria-label="Resumen oficial de temporada"></div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <!-- Modal Admin / Carga -->
-    <div id="modalAdmin" class="modal">
-        <div class="modal-content">
-            <h2 id="adminTitle">Acceso Comisario</h2>
-            <p id="adminSub" style="margin-bottom: 2rem;">Seguridad del Sistema</p>
-
-            <div id="adminAuth">
-                <div class="form-group">
-                    <label>Contraseña de Seguridad</label>
-                    <input type="password" id="adminPass" placeholder="Ingrese clave admin">
-                </div>
-                <button class="btn btn-primary" id="btnVerifyAuth" style="width: 100%;">Ingresar</button>
-            </div>
-
-            <div id="adminPanel" style="display: none;">
-                <div style="display: flex; gap: 0.5rem; margin-bottom: 2rem;">
-                    <button class="btn btn-outline" id="tabScore" style="flex:1">Puntaje</button>
-                    <button class="btn btn-outline" id="tabShooter" style="flex:1">Nuevo</button>
-                    <button class="btn btn-outline" id="tabManage" style="flex:1">Gestión</button>
-                </div>
-
-                <form id="scoreForm">
-                    <div class="form-group">
-                        <label>Tirador</label>
-                        <select id="selectTirador" required>
-                            <option value="">Seleccione Tirador...</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Mes de Competencia</label>
-                        <select id="selectMes" required>
-                            <option value="Enero">Enero</option>
-                            <option value="Febrero">Febrero</option>
-                            <option value="Marzo">Marzo</option>
-                            <option value="Abril">Abril</option>
-                            <option value="Mayo">Mayo</option>
-                            <option value="Junio">Junio</option>
-                            <option value="Julio">Julio</option>
-                            <option value="Agosto">Agosto</option>
-                            <option value="Septiembre">Septiembre</option>
-                            <option value="Octubre">Octubre</option>
-                            <option value="Noviembre">Noviembre</option>
-                            <option value="Diciembre">Diciembre</option>
-                        </select>
-                    </div>
-
-                    <label>Zonas de Impacto (Total 10 disparos)</label>
-                    <div class="zones-input">
-                        <div class="form-group"><label>Z10</label><input type="number" id="z10" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z9</label><input type="number" id="z9" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z8</label><input type="number" id="z8" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z7</label><input type="number" id="z7" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z6</label><input type="number" id="z6" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z5</label><input type="number" id="z5" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z4</label><input type="number" id="z4" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z3</label><input type="number" id="z3" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z2</label><input type="number" id="z2" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z1</label><input type="number" id="z1" value="0" min="0"
-                                max="10"></div>
-                        <div class="form-group"><label>Z0</label><input type="number" id="z0" value="0" min="0"
-                                max="10"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Foto del Blanco (Carga automática a Drive)</label>
-                        <input type="file" id="fotoFile" accept="image/*" required>
-                        <small style="color: #888;">Se guardará automáticamente en tu Drive.</small>
-                    </div>
-
-                    <div id="formMsg" style="margin: 1rem 0; color: var(--accent); font-weight: bold;"></div>
-
-                    <div style="display: flex; gap: 1rem;">
-                        <button type="button" class="btn btn-outline" onclick="cerrarModal('modalAdmin')"
-                            style="flex:1">Cancelar</button>
-                        <button type="submit" class="btn btn-primary" style="flex:2">Guardar Puntaje</button>
-                    </div>
-                </form>
-
-                <form id="shooterForm" style="display: none;">
-                    <div class="form-group"><label>DNI (Obligatorio)</label><input type="text" id="newDni" required>
-                    </div>
-                    <div class="form-group"><label>Nombre</label><input type="text" id="newNombre" required></div>
-                    <div class="form-group"><label>Apellido</label><input type="text" id="newApellido" required></div>
-                    <div class="form-group"><label>Número de Socio (Opcional)</label><input type="text" id="newSocio">
-                    </div>
-                    <div class="form-group"><label>Email</label><input type="email" id="newEmail" required></div>
-                    <div class="form-group"><label>Arma</label><input type="text" id="newArma"
-                            placeholder="Ej: Glock 17"></div>
-                    <div class="form-group"><label>Calibre</label><input type="text" id="newCalibre"
-                            placeholder="Ej: 9mm"></div>
-
-                    <div class="form-group">
-                        <label>¿Pago Inscripción?</label>
-                        <select id="newPago">
-                            <option value="No">No</option>
-                            <option value="Sí">Sí</option>
-                        </select>
-                    </div>
-
-                    <div id="shooterMsg" style="margin: 1rem 0; color: var(--accent); font-weight: bold;"></div>
-
-                    <div style="display: flex; gap: 1rem;">
-                        <button type="button" class="btn btn-outline" onclick="cerrarModal('modalAdmin')"
-                            style="flex:1">Cancelar</button>
-                        <button type="submit" class="btn btn-primary" style="flex:2">Registrar Tirador</button>
-                    </div>
-                </form>
-
-                <!-- Panel de Gestión -->
-                <div id="managePanel" style="display: none;">
-                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
-                        <input type="text" id="searchManage" placeholder="Buscar tirador para gestionar..."
-                            style="width: 100%; padding: 0.8rem; background: #2a2a2a; border: 1px solid #444; color: #fff;">
-                    </div>
-                    <div id="manageList" class="grid-list" style="max-height: 400px; overflow-y: auto;">
-                        <!-- Dinámico -->
-                    </div>
-
-                    <!-- Nueva Sección: Cambio de Contraseña -->
-                    <div id="passwordPanel" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px dashed #444;">
-                        <h3
-                            style="font-family: 'Orbitron'; font-size: 1rem; margin-bottom: 1rem; color: var(--primary);">
-                            🔐 Seguridad Administrativa</h3>
-                        <button class="btn btn-outline" id="btnShowPassChange" style="width: 100%;"
-                            onclick="togglePassChange()">Cambiar Contraseña de Acceso</button>
-
-                        <div id="passChangeForm"
-                            style="display: none; margin-top: 1.5rem; background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--glass-border);">
-                            <div class="form-group">
-                                <label>Nueva Contraseña (mín. 4 caracteres)</label>
-                                <input type="password" id="newAdminPass" placeholder="Ingrese nueva clave">
-                            </div>
-                            <div class="form-group">
-                                <label>Confirmar Nueva Contraseña</label>
-                                <input type="password" id="newAdminPassConfirm" placeholder="Repita la clave">
-                            </div>
-                            <div id="passMsg" style="margin-bottom: 1rem; font-size: 0.85rem;"></div>
-                            <div style="display: flex; gap: 0.5rem;">
-                                <button class="btn btn-primary" onclick="actualizarContraseñaServidor()"
-                                    style="flex: 2;">Guardar Nueva Clave</button>
-                                <button class="btn btn-outline" onclick="togglePassChange()"
-                                    style="flex: 1;">Cancelar</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section id="podio" class="section">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="section-kicker">Cuadro de Honor</span>
+          <h2 class="section-title">Podio Oficial 2026</h2>
+          <p class="section-desc">Los tres tiradores con mayor puntaje acumulado tras las 9 fechas reglamentarias del campeonato anual a 15 metros.</p>
         </div>
-    </div>
-    <!-- Modal Visor de Fotos -->
-    <div id="modalFoto" class="modal">
-        <div class="modal-content" style="max-width: 90%; width: auto;">
-            <h2 id="fotoTitle" style="margin-bottom: 1rem;">Evidencia del Blanco</h2>
-            <div id="fotoContainer"
-                style="text-align: center; min-height: 200px; display: flex; align-items: center; justify-content: center; background: #222; border-radius: 8px;">
-                <div id="fotoLoader" class="loader" style="display: block; margin: 0;"></div>
-                <img id="imgVisor" src=""
-                    style="max-width: 100%; height: auto; border-radius: 8px; border: 2px solid var(--primary); display: none;">
+
+        <div class="podium-layout">
+          <div id="podiumStage"></div>
+
+          <figure id="podiumPhotoCard" class="featured-photo-card reveal-on-scroll" data-photo-key="podio" tabindex="0" role="button" aria-label="Ampliar foto oficial del podio 2026">
+            <div class="featured-photo-media">
+              <img id="podiumPhotoImg" src="img/podio-2026.jpg" alt="Podio Oficial Torneo SITAS 2026" decoding="async">
+              <span class="photo-zoom-badge">Ampliar foto oficial</span>
             </div>
-            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-                <button class="btn btn-outline" id="btnOpenDrive" style="flex: 1;">Abrir en Drive</button>
-                <button class="btn btn-primary" onclick="cerrarModal('modalFoto')" style="flex: 1;">Cerrar</button>
-            </div>
+            <figcaption class="featured-photo-caption">
+              <span class="photo-tag">Premiación Oficial</span>
+              <h3 id="podiumPhotoTitle">Premiación de los Tres Campeones</h3>
+              <p id="podiumPhotoDesc">Guillermo Lopez (3.° · 794 pts), Fernando Jose Fantini (1.° · 811 pts · Ganador Voucher Pistola Bersa Thunder 22) y Alejandro Florentin Gonzalez (2.° · 803 pts) junto a la vitrina histórica del club.</p>
+            </figcaption>
+          </figure>
         </div>
-    </div>
-
-    <script>
-        // CONFIGURACIÓN: PEGAR AQUÍ EL URL DEL WEB APP DE GOOGLE APPS SCRIPT
-        const API_URL = "https://script.google.com/macros/s/AKfycbyGHYJksiK7YKVyS5fZjz9V-r4XYzb3wbahUgcjQiw6e9RVz1ZUXNDHl6igNFB4DbJ2/exec";
-
-        let allShootData = [];
-        let shootersList = [];
-
-        async function init() {
-            if (API_URL === "URL_DE_TU_SCRIPT_AQUI") {
-                alert("Por favor, configura la constante API_URL con el enlace de tu Google Apps Script.");
-                return;
-            }
-            await fetchRankings();
-            await fetchShooters();
-        }
-
-        async function fetchRankings() {
-            showLoader(true);
-            try {
-                const res = await fetch(`${API_URL}?action=getRankings`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                allShootData = await res.json();
-                renderRanking();
-            } catch (err) {
-                console.error(err);
-                document.getElementById('podiumGrid').innerHTML = "<p>Error al cargar datos.</p>";
-            } finally {
-                showLoader(false);
-            }
-        }
-
-        async function fetchShooters() {
-            try {
-                const res = await fetch(`${API_URL}?action=getShooters`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                shootersList = await res.json();
-                const select = document.getElementById('selectTirador');
-                select.innerHTML = '<option value="">Seleccione Tirador...</option>';
-                shootersList.forEach(s => {
-                    const opt = document.createElement('option');
-                    opt.value = s.DNI;
-                    opt.textContent = `${s.Nombre} ${s.Apellido} (${s.DNI})`;
-                    select.appendChild(opt);
-                });
-            } catch (err) { console.error(err); }
-        }
-
-        function renderRanking() {
-            const podiumGrid = document.getElementById('podiumGrid');
-            const tableBody = document.getElementById('rankingTableBody');
-            const tableContainer = document.getElementById('rankingTableContainer');
-
-            podiumGrid.innerHTML = "";
-            tableBody.innerHTML = "";
-
-            if (allShootData.length > 0) {
-                tableContainer.style.display = 'block';
-            }
-
-            allShootData.forEach((item, index) => {
-                const pos = index + 1;
-                const posTextClass = pos === 1 ? 'pos-1-text' : pos === 2 ? 'pos-2-text' : pos === 3 ? 'pos-3-text' : '';
-                const podTextClass = pos <= 3 ? posTextClass : '';
-                const posCardClass = pos <= 3 ? `card-${pos}` : '';
-
-                // 1. Renderizar Fila en Tabla (Interactiva siempre)
-                const tr = document.createElement('tr');
-                tr.style.cursor = "pointer";
-                tr.onclick = () => verDetalle(item.DNI);
-                tr.innerHTML = `
-                        <td><span class="podium-text ${podTextClass}">${pos}°</span></td>
-                        <td style="font-weight: 600;">${item.Nombre} ${item.Apellido}</td>
-                        <td style="font-size: 0.85rem; color: #888;">${item.Arma} • ${item.Calibre}</td>
-                        <td style="text-align: right;"><span class="podium-text ${podTextClass}">${item.totalScore} pts</span></td>
-                    `;
-                tableBody.appendChild(tr);
-
-                // 2. Renderizar Card de Podio (Solo para Top 3, No Interactiva)
-                if (pos <= 3) {
-                    const div = document.createElement('div');
-                    div.className = `card card-static ${posCardClass}`;
-                    div.innerHTML = `
-                            <div class="rank-number">${pos}</div>
-                            <h3 style="font-weight: 600; font-size: 1.1rem; letter-spacing: -0.5px;">${item.Nombre} ${item.Apellido}</h3>
-                            <div class="score-big ${posTextClass}" style="margin: 0.5rem 0;">${item.totalScore.toLocaleString()} <span style="font-size: 0.9rem; opacity: 0.6;">pts</span></div>
-                            <p style="font-size: 0.8rem; color: #aaa; font-weight: 300;">${item.Arma} • ${item.Calibre}</p>
-                            <div style="margin-top: 1.5rem; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">
-                                 ${pos === 1 ? "🥇 PRIMERO" : pos === 2 ? "🥈 SEGUNDO" : "🥉 TERCERO"}
-                            </div>
-                        `;
-                    podiumGrid.appendChild(div);
-                }
-            });
-        }
-        async function verDetalle(dni) {
-            const modal = document.getElementById('modalDetalle');
-            const detNombre = document.getElementById('detNombre');
-            const detDNI = document.getElementById('detDNI');
-            const detHistorial = document.getElementById('detHistorial');
-
-            // 1. Mostrar modal y Resetear a estado de carga
-            modal.style.display = 'flex';
-            detNombre.textContent = "Cargando...";
-            detDNI.textContent = "";
-            detHistorial.innerHTML = '<div class="loader" style="display:block;"></div>';
-
-            try {
-                const det = await fetch(`${API_URL}?action=getShooterDetails&dni=${dni}`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                }).then(r => r.json());
-
-                // 2. Poblar con los datos correctos
-                detNombre.textContent = `${det.shooter.Nombre} ${det.shooter.Apellido}`;
-                detDNI.textContent = `DNI: ${det.shooter.DNI} | Socio: ${det.shooter.NumeroSocio || 'No'}`;
-
-                let html = `<table style="width:100%; border-collapse:collapse; margin-top:1rem;">
-                    <tr style="border-bottom:1px solid #444;"><th>Mes</th><th>Puntos</th><th>Acción</th></tr>`;
-
-                det.scores.forEach(s => {
-                    html += `<tr style="border-bottom:1px solid #333;">
-                        <td style="padding:0.8rem 0.5rem;">${s.Mes}</td>
-                        <td style="padding:0.8rem 0.5rem; color:var(--primary); font-weight:bold;">${s.PuntajeTotal}</td>
-                        <td style="padding:0.8rem 0.5rem;">
-                            <button class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.75rem;" onclick="abrirVisor('${s.FotoBlanco}', '${s.Mes}', this)">Ver Blanco</button>
-                        </td>
-                    </tr>`;
-                });
-                html += `</table>`;
-                detHistorial.innerHTML = html;
-            } catch (err) {
-                console.error(err);
-                detNombre.textContent = "Error al cargar";
-                detHistorial.innerHTML = "<p>No se pudo obtener la información del tirador.</p>";
-            }
-        }
-
-        function abrirVisor(url, mes, btnElement = null) {
-            if (!url || url.includes("Error") || url === "" || url === "undefined") {
-                alert("No hay foto disponible para esta entrada.");
-                return;
-            }
-
-            const visor = document.getElementById('imgVisor');
-            const loader = document.getElementById('fotoLoader');
-            const btnDrive = document.getElementById('btnOpenDrive');
-            const originalText = btnElement ? btnElement.textContent : "";
-
-            if (btnElement) btnElement.textContent = "⏳ Cargando...";
-
-            // Reset state
-            visor.style.display = 'none';
-            visor.src = "";
-            loader.style.display = 'block';
-            document.getElementById('fotoTitle').textContent = `Cargando Blanco - ${mes}...`;
-            document.getElementById('modalFoto').style.display = 'flex';
-
-            // Configurar botón de emergencia
-            btnDrive.onclick = () => window.open(url, '_blank');
-
-            // Identificar ID de Drive
-            let fileId = "";
-            if (url.includes("drive.google.com")) {
-                try {
-                    if (url.includes("/d/")) {
-                        fileId = url.split("/d/")[1].split("/")[0];
-                    } else if (url.includes("id=")) {
-                        fileId = url.split("id=")[1].split("&")[0];
-                    }
-                } catch (e) { console.error("Error ID Drive:", e); }
-            }
-
-            // URL de miniatura (mucho más confiable para incrustar en móviles)
-            let directUrl = fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000` : url;
-
-            visor.onload = () => {
-                loader.style.display = 'none';
-                visor.style.display = 'block';
-                document.getElementById('fotoTitle').textContent = `Blanco - ${mes}`;
-                if (btnElement) btnElement.textContent = originalText;
-            };
-
-            visor.onerror = () => {
-                const ucUrl = fileId ? `https://drive.google.com/uc?export=view&id=${fileId}` : "";
-                if (fileId && visor.src !== ucUrl) {
-                    visor.src = ucUrl;
-                } else if (visor.src !== url) {
-                    visor.src = url;
-                } else {
-                    loader.style.display = 'none';
-                    document.getElementById('fotoTitle').textContent = "Vista no disponible";
-                    if (btnElement) btnElement.textContent = originalText;
-                }
-            };
-
-            visor.src = directUrl;
-        }
-
-        // --- ADMIN LOGIC ---
-        document.getElementById('btnAdmin').onclick = () => {
-            document.getElementById('modalAdmin').style.display = 'flex';
-        };
-
-        // Tabs Logic
-        document.getElementById('tabScore').onclick = () => {
-            showTab('scoreForm');
-            document.getElementById('tabScore').className = 'btn btn-primary';
-            document.getElementById('tabShooter').className = 'btn btn-outline';
-            document.getElementById('tabManage').className = 'btn btn-outline';
-        };
-        document.getElementById('tabShooter').onclick = () => {
-            showTab('shooterForm');
-            document.getElementById('tabScore').className = 'btn btn-outline';
-            document.getElementById('tabShooter').className = 'btn btn-primary';
-            document.getElementById('tabManage').className = 'btn btn-outline';
-        };
-        document.getElementById('tabManage').onclick = () => {
-            showTab('managePanel');
-            document.getElementById('tabScore').className = 'btn btn-outline';
-            document.getElementById('tabShooter').className = 'btn btn-outline';
-            document.getElementById('tabManage').className = 'btn btn-primary';
-            renderManageList();
-        };
-
-        function showTab(panelId) {
-            document.getElementById('scoreForm').style.display = 'none';
-            document.getElementById('shooterForm').style.display = 'none';
-            document.getElementById('managePanel').style.display = 'none';
-            document.getElementById(panelId).style.display = 'block';
-        }
-
-        document.getElementById('btnVerifyAuth').onclick = async () => {
-            const pass = document.getElementById('adminPass').value;
-            if (!pass) return alert("Ingrese una contraseña");
-
-            const btn = document.getElementById('btnVerifyAuth');
-            const originalText = btn.textContent;
-            btn.textContent = "⏳ Verificando...";
-            btn.disabled = true;
-
-            try {
-                // Verificación real contra el servidor
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        password: pass,
-                        action: 'getShooters' // Usamos una acción segura para probar la clave
-                    }),
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const result = await res.json();
-
-                if (result.error === "Unauthorized") {
-                    alert("Contraseña Incorrecta");
-                } else {
-                    document.getElementById('adminAuth').style.display = 'none';
-                    document.getElementById('adminPanel').style.display = 'block';
-                    document.getElementById('adminTitle').textContent = "Panel de Control";
-                    document.getElementById('adminSub').textContent = "Gestión de Torneo";
-                    document.getElementById('tabScore').click();
-                }
-            } catch (e) {
-                // Si hay error de red o similar, avisamos
-                console.error(e);
-                alert("Error de conexión al verificar contraseña.");
-            } finally {
-                btn.textContent = originalText;
-                btn.disabled = false;
-            }
-        };
-
-        // Registrar Nuevo Tirador
-        document.getElementById('shooterForm').onsubmit = async (e) => {
-            e.preventDefault();
-            const msg = document.getElementById('shooterMsg');
-            msg.textContent = "Registrando...";
-            msg.style.color = "var(--primary)";
-
-            const shooterData = {
-                dni: document.getElementById('newDni').value,
-                nombre: document.getElementById('newNombre').value,
-                apellido: document.getElementById('newApellido').value,
-                socionumero: document.getElementById('newSocio').value,
-                email: document.getElementById('newEmail').value,
-                arma: document.getElementById('newArma').value,
-                calibre: document.getElementById('newCalibre').value,
-                pago: document.getElementById('newPago').value
-            };
-
-            const payload = {
-                password: document.getElementById('adminPass').value,
-                action: editMode.action,
-                shooter: shooterData
-            };
-
-            try {
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify(payload),
-                    mode: 'cors', // Asegurar CORS
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' } // Necesario para evitar preflight en GAS
-                });
-                const result = await res.json();
-                if (result.success) {
-                    alert("Tirador registrado/actualizado con éxito.");
-                    document.getElementById('shooterForm').reset();
-                    document.getElementById('newDni').readOnly = false;
-                    editMode = { action: 'saveShooter', dni: null };
-                    document.querySelector('#shooterForm button[type="submit"]').textContent = "Registrar Tirador";
-                    await fetchShooters();
-                    document.getElementById('tabManage').click();
-                } else {
-                    msg.textContent = "Error del Servidor: " + result.error;
-                    msg.style.color = "var(--accent)";
-                }
-            } catch (err) {
-                console.error("Detalle del error:", err);
-                msg.textContent = "Error de conexión. Revisa la consola (F12).";
-                msg.style.color = "var(--accent)";
-            }
-        };
-
-        // Cargar Puntaje
-        document.getElementById('scoreForm').onsubmit = async (e) => {
-            e.preventDefault();
-            const msg = document.getElementById('formMsg');
-            msg.textContent = "Procesando foto y puntaje...";
-            msg.style.color = "var(--primary)";
-
-            // Leer archivo si existe
-            const fileInput = document.getElementById('fotoFile');
-            let base64 = null;
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                base64 = await new Promise((resolve) => {
-                    reader.onload = (ev) => resolve(ev.target.result);
-                    reader.readAsDataURL(fileInput.files[0]);
-                });
-            }
-
-            const scoreData = {
-                dni: document.getElementById('selectTirador').value,
-                mes: document.getElementById('selectMes').value,
-                z10: parseInt(document.getElementById('z10').value) || 0,
-                z9: parseInt(document.getElementById('z9').value) || 0,
-                z8: parseInt(document.getElementById('z8').value) || 0,
-                z7: parseInt(document.getElementById('z7').value) || 0,
-                z6: parseInt(document.getElementById('z6').value) || 0,
-                z5: parseInt(document.getElementById('z5').value) || 0,
-                z4: parseInt(document.getElementById('z4').value) || 0,
-                z3: parseInt(document.getElementById('z3').value) || 0,
-                z2: parseInt(document.getElementById('z2').value) || 0,
-                z1: parseInt(document.getElementById('z1').value) || 0,
-                z0: parseInt(document.getElementById('z0').value) || 0,
-                fotoBase64: base64
-            };
-
-            const payload = {
-                password: document.getElementById('adminPass').value,
-                action: scoreEditMode.action,
-                score: scoreData
-            };
-
-            try {
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify(payload),
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const result = await res.json();
-
-                if (result.success) {
-                    alert("¡Puntaje guardado/actualizado con éxito!");
-                    document.getElementById('scoreForm').reset();
-                    document.getElementById('fotoFile').required = true;
-                    scoreEditMode = { action: 'saveScore', dni: null, mes: null };
-                    document.querySelector('#scoreForm button[type="submit"]').textContent = "Guardar Puntaje";
-                    await fetchRankings();
-                    document.getElementById('tabManage').click();
-                } else {
-                    msg.textContent = "Error del Servidor: " + result.error;
-                    msg.style.color = "var(--accent)";
-                }
-            } catch (err) {
-                console.error("Detalle del error:", err);
-                msg.textContent = "Error de conexión. Revisa la consola (F12).";
-                msg.style.color = "var(--accent)";
-            }
-        };
-
-        function cerrarModal(id) {
-            document.getElementById(id).style.display = 'none';
-            if (id === 'modalAdmin') {
-                document.getElementById('adminAuth').style.display = 'block';
-                document.getElementById('adminPanel').style.display = 'none';
-                document.getElementById('adminTitle').textContent = "Acceso Comisario";
-                document.getElementById('adminSub').textContent = "Seguridad del Sistema";
-                document.getElementById('scoreForm').reset();
-                document.getElementById('shooterForm').reset();
-                document.getElementById('formMsg').textContent = "";
-                document.getElementById('shooterMsg').textContent = "";
-                // Reset password change UI
-                document.getElementById('passChangeForm').style.display = 'none';
-                document.getElementById('btnShowPassChange').style.display = 'block';
-                document.getElementById('passMsg').textContent = "";
-            }
-        }
-
-        function showLoader(show) {
-            document.getElementById('loader').style.display = show ? 'block' : 'none';
-        }
-
-        window.onclick = (event) => {
-            if (event.target.className === 'modal') {
-                cerrarModal(event.target.id);
-            }
-        }
-
-        init();
-        function renderManageList() {
-            const list = document.getElementById('manageList');
-            const search = document.getElementById('searchManage').value.toLowerCase();
-            list.innerHTML = "";
-
-            const filtered = shootersList.filter(s =>
-                s.Nombre.toLowerCase().includes(search) ||
-                s.Apellido.toLowerCase().includes(search) ||
-                s.DNI.toString().includes(search)
-            );
-
-            filtered.forEach(s => {
-                const div = document.createElement('div');
-                div.className = "card";
-                div.style.padding = "1rem";
-                div.style.marginBottom = "0.5rem";
-                div.innerHTML = `
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <strong>${s.Nombre} ${s.Apellido}</strong><br>
-                                <small>DNI: ${s.DNI} | Pago: ${s.Pago}</small>
-                            </div>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button class="btn btn-outline" style="padding:0.4rem;" onclick="prepararEdicionTirador('${s.DNI}')">✏️</button>
-                                <button class="btn btn-primary" style="padding:0.4rem;" onclick="verGestionPuntajes('${s.DNI}')">🎯</button>
-                            </div>
-                        </div>
-                    `;
-                list.appendChild(div);
-            });
-        }
-
-        document.getElementById('searchManage').oninput = renderManageList;
-
-
-        let editMode = { action: 'saveShooter', dni: null };
-
-        function prepararEdicionTirador(dni) {
-            const s = shootersList.find(x => x.DNI.toString() === dni.toString());
-            if (!s) return;
-
-            document.getElementById('newDni').value = s.DNI;
-            document.getElementById('newDni').readOnly = true;
-            document.getElementById('newNombre').value = s.Nombre;
-            document.getElementById('newApellido').value = s.Apellido;
-            document.getElementById('newSocio').value = s.NumeroSocio || "";
-            document.getElementById('newEmail').value = s.Email || "";
-            document.getElementById('newArma').value = s.Arma || "";
-            document.getElementById('newCalibre').value = s.Calibre || "";
-            document.getElementById('newPago').value = s.Pago || "No";
-
-            editMode = { action: 'updateShooter', dni: dni };
-
-            // Actualizar UI sin disparar el .click() que resetea
-            showTab('shooterForm');
-            document.getElementById('tabScore').className = 'btn btn-outline';
-            document.getElementById('tabShooter').className = 'btn btn-primary';
-            document.getElementById('tabManage').className = 'btn btn-outline';
-            document.querySelector('#shooterForm button[type="submit"]').textContent = "Actualizar Tirador";
-        }
-
-        // Resetear modo al abrir nuevo
-        document.getElementById('tabShooter').addEventListener('click', () => {
-            if (editMode.action === 'updateShooter') {
-                document.getElementById('shooterForm').reset();
-                document.getElementById('newDni').readOnly = false;
-                document.querySelector('#shooterForm button[type="submit"]').textContent = "Registrar Tirador";
-                editMode = { action: 'saveShooter', dni: null };
-            }
-        });
-
-        async function verGestionPuntajes(dni, btnElement = null) {
-            const list = document.getElementById('manageList');
-            const originalHTML = list.innerHTML;
-
-            // Mostrar carga en la lista
-            list.innerHTML = '<div class="loader" style="display:block;"></div><p style="text-align:center;">Recuperando puntajes...</p>';
-
-            try {
-                const det = await fetch(`${API_URL}?action=getShooterDetails&dni=${dni}`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                }).then(r => r.json());
-
-                list.innerHTML = `<button class="btn btn-outline" style="margin-bottom:1rem;" onclick="renderManageList()">⬅️ Volver</button>
-                                  <h3>Puntajes de ${det.shooter.Nombre}</h3>`;
-
-                if (!det.scores || det.scores.length === 0) {
-                    list.innerHTML += "<p>No hay puntajes registrados.</p>";
-                    return;
-                }
-
-                det.scores.forEach(s => {
-                    const div = document.createElement('div');
-                    div.className = "card";
-                    div.style.padding = "1rem";
-                    div.style.marginBottom = "0.5rem";
-                    div.innerHTML = `
-                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <strong>${s.Mes}</strong>: ${s.PuntajeTotal} pts
-                            </div>
-                            <div style="display:flex; gap:0.5rem;">
-                                <button class="btn btn-outline" style="padding:0.4rem;" onclick="abrirVisor('${s.FotoBlanco}', '${s.Mes}', this)">🖼️</button>
-                                <button class="btn btn-outline" style="padding:0.4rem;" onclick="prepararEdicionPuntaje('${dni}', '${s.Mes}', this)">Editar</button>
-                            </div>
-                        </div>
-                    `;
-                    list.appendChild(div);
-                });
-            } catch (e) {
-                console.error("Error al obtener detalles del tirador:", e);
-                list.innerHTML = `<p style="color:var(--accent); text-align:center;">Error al cargar puntajes: ${e.message}</p>
-                                  <button class="btn btn-outline" style="margin-top:1rem;" onclick="renderManageList()">⬅️ Volver</button>`;
-            }
-        }
-
-        async function prepararEdicionPuntaje(dni, mes, btnElement = null) {
-            const originalText = btnElement ? btnElement.textContent : "Editar";
-            if (btnElement) {
-                btnElement.textContent = "⏳...";
-                btnElement.disabled = true;
-            }
-
-            try {
-                const det = await fetch(`${API_URL}?action=getShooterDetails&dni=${dni}`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                }).then(r => r.json());
-
-                const score = det.scores.find(s => s.Mes === mes);
-                if (!score) return;
-
-                document.getElementById('selectTirador').value = dni;
-                document.getElementById('selectMes').value = mes;
-                document.getElementById('z10').value = score.Z10;
-                document.getElementById('z9').value = score.Z9;
-                document.getElementById('z8').value = score.Z8;
-                document.getElementById('z7').value = score.Z7;
-                document.getElementById('z6').value = score.Z6;
-                document.getElementById('z5').value = score.Z5;
-                document.getElementById('z4').value = score.Z4;
-                document.getElementById('z3').value = score.Z3;
-                document.getElementById('z2').value = score.Z2;
-                document.getElementById('z1').value = score.Z1;
-                document.getElementById('z0').value = score.Z0;
-                document.getElementById('fotoFile').required = false; // No obligatorio en edición
-
-                scoreEditMode = { action: 'updateScore', dni: dni, mes: mes };
-
-                // Actualizar UI sin disparar el .click()
-                showTab('scoreForm');
-                document.getElementById('tabScore').className = 'btn btn-primary';
-                document.getElementById('tabShooter').className = 'btn btn-outline';
-                document.getElementById('tabManage').className = 'btn btn-outline';
-                document.querySelector('#scoreForm button[type="submit"]').textContent = "Actualizar Puntaje";
-
-                if (btnElement) {
-                    btnElement.textContent = originalText;
-                    btnElement.disabled = false;
-                }
-            } catch (e) {
-                console.error("Error al preparar edición de puntaje:", e);
-                alert("No se pudo cargar el puntaje para editar.");
-                if (btnElement) {
-                    btnElement.textContent = originalText;
-                    btnElement.disabled = false;
-                }
-            }
-        }
-
-        let scoreEditMode = { action: 'saveScore', dni: null, mes: null };
-
-        document.getElementById('tabScore').addEventListener('click', () => {
-            if (scoreEditMode.action === 'updateScore') {
-                document.getElementById('scoreForm').reset();
-                document.getElementById('fotoFile').required = true;
-                document.querySelector('#scoreForm button[type="submit"]').textContent = "Guardar Puntaje";
-                scoreEditMode = { action: 'saveScore', dni: null, mes: null };
-            }
-        });
-
-        // --- PASSWORD CHANGE LOGIC ---
-        function togglePassChange() {
-            const form = document.getElementById('passChangeForm');
-            const btn = document.getElementById('btnShowPassChange');
-            const isHidden = form.style.display === 'none';
-
-            form.style.display = isHidden ? 'block' : 'none';
-            btn.style.display = isHidden ? 'none' : 'block';
-
-            if (isHidden) {
-                document.getElementById('newAdminPass').value = "";
-                document.getElementById('newAdminPassConfirm').value = "";
-                document.getElementById('passMsg').textContent = "";
-            }
-        }
-
-        async function actualizarContraseñaServidor() {
-            const newPass = document.getElementById('newAdminPass').value;
-            const confirmPass = document.getElementById('newAdminPassConfirm').value;
-            const msg = document.getElementById('passMsg');
-
-            if (newPass.length < 4) {
-                msg.textContent = "❌ La clave es muy corta.";
-                msg.style.color = "var(--accent)";
-                return;
-            }
-
-            if (newPass !== confirmPass) {
-                msg.textContent = "❌ Las claves no coinciden.";
-                msg.style.color = "var(--accent)";
-                return;
-            }
-
-            if (!confirm("¿Está seguro de que desea cambiar la contraseña? Deberá usar la nueva la próxima vez que ingrese.")) return;
-
-            msg.textContent = "⏳ Actualizando...";
-            msg.style.color = "var(--primary)";
-
-            try {
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        password: document.getElementById('adminPass').value,
-                        action: 'updatePassword',
-                        newPassword: newPass
-                    }),
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const result = await res.json();
-
-                if (result.success) {
-                    alert("¡Contraseña actualizada con éxito! Se guardó en su Drive.");
-                    // Actualizar el valor local para que las siguientes acciones en la misma sesión funcionen
-                    document.getElementById('adminPass').value = newPass;
-                    togglePassChange();
-                } else {
-                    msg.textContent = "❌ Error: " + result.error;
-                    msg.style.color = "var(--accent)";
-                }
-            } catch (e) {
-                msg.textContent = "❌ Error de conexión.";
-                msg.style.color = "var(--accent)";
-            }
-        }
-    </script>
-
-    <!-- UI para Impresión (Invisible en Pantalla) -->
-    <div id="printableReport">
-        <div class="print-title"
-            style="display: flex; align-items: center; justify-content: flex-start; gap: 2rem; border-bottom: 3px solid #000; padding-bottom: 1.5rem; margin-bottom: 2rem;">
-            <img src="club-sitas-white.jpeg" alt="SITAS Logo"
-                style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid #000;">
-            <div style="text-align: left; border-bottom: none; padding-bottom: 0; margin-bottom: 0;"
-                class="print-title">
-                <h1 style="color: #000; font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: 2px;">CLUB SITAS</h1>
-                <h2 style="color: #333; font-size: 1.5rem; margin-top: 0; letter-spacing: 1px;" id="printHeader">Ranking
-                    Torneo Anual 2026</h2>
-            </div>
+      </div>
+    </section>
+
+    <section id="telemetria" class="section section--alt">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="section-kicker">Laboratorio Balístico · 15 m / 1 min</span>
+          <h2 class="section-title">Telemetría del Torneo 2026</h2>
+          <p class="section-desc">Radiografía técnica de las 166 tarjetas oficiales (1.660 disparos calibre 9 mm): récords de temporada, mapa real de impactos en el blanco, evolución mensual, regularidad y desempeño por plataforma.</p>
         </div>
-        <table class="print-table">
+
+        <div id="statsGrid" aria-label="Marcas destacadas del torneo"></div>
+
+        <div class="telemetry-card target-lab reveal-on-scroll">
+          <div class="telemetry-card-head">
+            <h3>Mapa de Impactos en el Blanco Oficial (1.660 disparos)</h3>
+            <p>Distribución acumulada de los 1.660 tiros disparados a 15 metros en series de 10 disparos por minuto. Seleccioná cualquier anillo del blanco o barra de zona para inspeccionar su precisión y aporte al puntaje.</p>
+          </div>
+
+          <div class="target-lab-grid">
+            <div class="target-lab-visual">
+              <div id="targetSvgWrap" aria-label="Blanco concéntrico interactivo de 15 metros"></div>
+              <div class="target-actions">
+                <button type="button" class="target-z0-pill" data-zone="Z0" aria-pressed="false">Z0 · Fuera de anillos</button>
+                <button type="button" id="targetResetBtn" class="target-reset-btn is-active" aria-pressed="true">Vista Global (1.660 tiros)</button>
+              </div>
+              <div id="targetReadout" aria-live="polite"></div>
+            </div>
+
+            <div class="target-lab-bars">
+              <div id="globalZonesBars" aria-label="Distribución de impactos por zona Z10 a Z0"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry-card monthly-lab reveal-on-scroll">
+          <div class="telemetry-card-head">
+            <h3>Evolución Mensual del Polígono (Fechas 1 a 9)</h3>
+            <p>Seguimiento de promedio general del club y mejor marca individual entre marzo y noviembre de 2026. Tocá cualquier fecha para consultar asistentes, líderes y centros Z10.</p>
+          </div>
+          <div id="monthlyTrendChart"></div>
+          <div id="monthlyDetailCard" aria-live="polite"></div>
+        </div>
+
+        <div class="telemetry-dual-grid">
+          <div class="telemetry-card reveal-on-scroll">
+            <h3>Ranking de Regularidad (9/9 fechas · ±σ)</h3>
+            <div id="consistencyList"></div>
+          </div>
+          <div class="telemetry-card reveal-on-scroll">
+            <h3>Telemetría por Plataforma / Arma</h3>
+            <div id="weaponsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparador" class="section">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="section-kicker">Duelo Estadístico</span>
+          <h2 class="section-title">Comparador Técnico Mano a Mano</h2>
+          <p class="section-desc">Contrastá fecha a fecha a dos competidores del torneo en puntaje acumulado, promedio por serie, centros Z10, zona negra y regularidad.</p>
+        </div>
+
+        <div id="comparePresets" class="compare-presets" role="group" aria-label="Duelos sugeridos"></div>
+
+        <div class="compare-controls">
+          <div class="compare-select-group compare-select-group--a">
+            <label for="compareSelectA">Tirador A</label>
+            <select id="compareSelectA"></select>
+          </div>
+          <button type="button" id="compareSwapBtn" class="compare-swap-btn" aria-label="Invertir tiradores">⇄ Invertir</button>
+          <div class="compare-select-group compare-select-group--b">
+            <label for="compareSelectB">Tirador B</label>
+            <select id="compareSelectB"></select>
+          </div>
+        </div>
+
+        <div class="compare-stage reveal-on-scroll">
+          <div id="compareChartWrap" class="compare-chart-wrap"></div>
+          <div id="compareMetricsWrap" class="compare-metrics-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="posiciones" class="section section--alt">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="section-kicker">Resultados Definitivos</span>
+          <h2 class="section-title">Tabla General de Posiciones</h2>
+          <p class="section-desc">Tocá cualquier tirador para abrir su ficha completa con evolución mensual por fecha y distribución de impactos por zona.</p>
+        </div>
+
+        <div class="table-controls">
+          <input type="search" id="searchShooter" placeholder="Buscar por apellido, nombre, arma o calibre..." aria-label="Buscar participante">
+          <div id="filterButtons" role="group" aria-label="Filtrar clasificación">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todos (28)</button>
+            <button type="button" class="filter-pill" data-filter="full" aria-pressed="false">9 Fechas</button>
+            <button type="button" class="filter-pill" data-filter="top10" aria-pressed="false">Top 10</button>
+          </div>
+          <select id="sortSelect" aria-label="Ordenar clasificación">
+            <option value="pos">Orden: Posición oficial</option>
+            <option value="promedio">Orden: Mayor promedio</option>
+            <option value="z10">Orden: Más centros Z10</option>
+            <option value="pctBlack">Orden: Mayor Zona Negra %</option>
+            <option value="stdDev">Orden: Mejor regularidad (±σ)</option>
+          </select>
+          <span id="resultsCount" aria-live="polite">Mostrando 28 de 28 participantes</span>
+        </div>
+
+        <div class="tie-callout">
+          <div class="tie-callout-text"><strong>Criterio de desempate (6.° y 7.° puesto):</strong> Marcelo Segura y Daniel Marcelo Hornos finalizaron igualados en <strong>726 puntos</strong> tras 9 fechas. El desempate deportivo por cantidad de centros <strong>Z10</strong> ubica 6.° a Marcelo Segura (<strong>19 centros</strong>) y 7.° a Daniel Marcelo Hornos (<strong>17 centros</strong>).</div>
+          <button type="button" class="btn-tie-compare" data-a="tirador-6" data-b="tirador-7">Comparar Segura vs. Hornos →</button>
+        </div>
+
+        <div class="table-wrap reveal-on-scroll">
+          <table class="ranking-table" aria-label="Tabla general de posiciones Torneo SITAS 2026">
             <thead>
-                <tr>
-                    <th>Pos</th>
-                    <th>Apellido y Nombre</th>
-                    <th>DNI</th>
-                    <th>Arma / Calibre</th>
-                    <th style="text-align: right;">Total</th>
-                </tr>
+              <tr>
+                <th class="col-pos" scope="col">Pos</th>
+                <th class="col-name" scope="col">Tirador</th>
+                <th class="col-weapon" scope="col">Arma y Calibre</th>
+                <th class="col-fechas" scope="col">Fechas</th>
+                <th class="col-avg" scope="col">Prom.</th>
+                <th class="col-z10" scope="col">Z10</th>
+                <th class="col-score" scope="col">Total</th>
+                <th class="col-action" scope="col">Detalle</th>
+              </tr>
             </thead>
-            <tbody id="printBody">
-                <!-- Dinámico -->
-            </tbody>
+            <tbody id="rankingBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" hidden>
+          <p>No se encontraron participantes que coincidan con tu búsqueda.</p>
+          <button type="button" class="btn-reset-filters">Restablecer filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cierre" class="section">
+      <div class="section-container">
+        <div class="section-head">
+          <span class="section-kicker">Postal Institucional de Cierre</span>
+          <h2 class="section-title">Cierre de Temporada 2026</h2>
+          <p class="section-desc">Entrega oficial de diplomas, reconocimiento a la participación y camaradería tras finalizar las 9 fechas reglamentarias en el Club SITAS.</p>
+        </div>
+
+        <figure id="closingPhotoCard" class="closing-photo-card reveal-on-scroll" data-photo-key="cierre" tabindex="0" role="button" aria-label="Ver foto grupal completa del cierre 2026">
+          <div class="closing-photo-media">
+            <img id="closingPhotoImg" src="img/cierre-grupal-2026.jpg" alt="Cierre y entrega de diplomas Torneo SITAS 2026" decoding="async">
+            <span class="photo-zoom-badge">Ver foto grupal completa</span>
+          </div>
+          <figcaption class="closing-photo-caption">
+            <span class="photo-tag">Cierre de Temporada</span>
+            <h3 id="closingPhotoTitle">Entrega de Diplomas y Camaradería SITAS 2026</h3>
+            <p id="closingPhotoDesc">Participantes y premiados del Torneo Anual 2026 tras la ceremonia oficial de cierre en el Club SITAS.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-crest">
+          <img src="club-sitas-white.jpeg" alt="Escudo Club SITAS">
+        </span>
+        <div>
+          <div class="footer-title">Club SITAS — Tiro Deportivo</div>
+          <div class="footer-sub">Società Italiana di Tiro a Segno · Archivo Histórico Torneo 2026</div>
+        </div>
+      </div>
+      <div class="footer-meta">Datos oficiales consolidados al 14/12/2026 · Modalidad 15 m · 10 disparos / 1 min · 9 mm</div>
+      <div class="footer-credit">© DH2026 - Desarrollado ad honorem por Daniel Hornos para el Club SITAS</div>
+    </div>
+  </footer>
+
+  <div id="shooterModal" aria-hidden="true" hidden>
+    <div class="modal-backdrop" data-close-modal="shooter"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalShooterName">
+      <button id="modalClose" type="button" aria-label="Cerrar ficha de tirador">&times;</button>
+      <div class="modal-header">
+        <span id="modalRankBadge"></span>
+        <h2 id="modalShooterName"></h2>
+        <p id="modalShooterMeta"></p>
+        <button type="button" id="modalCompareBtn" class="btn-modal-compare">Comparar en Mano a Mano →</button>
+      </div>
+      <div id="modalKpiRow"></div>
+      <h3 class="modal-section-title">Evolución Mensual</h3>
+      <div id="modalChartWrap"></div>
+      <h3 class="modal-section-title">Distribución de Impactos por Zona</h3>
+      <div id="modalZonesWrap"></div>
+      <h3 class="modal-section-title">Detalle por Fecha</h3>
+      <div class="modal-monthly-wrap">
+        <table class="modal-monthly-table">
+          <thead>
+            <tr>
+              <th scope="col">Fecha / Mes</th>
+              <th class="num" scope="col">Puntaje</th>
+              <th class="num" scope="col">Centros Z10</th>
+            </tr>
+          </thead>
+          <tbody id="modalMonthlyBody"></tbody>
         </table>
-        <div class="print-footer">
-            Sistema de Torneos SITAS - <span id="printDate"></span>
-        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Modal de Selección de Mes para Reporte -->
-    <div id="modalReporte" class="modal">
-        <div class="modal-content">
-            <h2>Generar Reporte Mensual</h2>
-            <p style="margin-bottom: 2rem; color: #888;">Seleccione el mes para ver el ranking ordenado.</p>
-
-            <div class="form-group">
-                <label>Mes</label>
-                <select id="selectMesReporte">
-                    <option value="Enero">Enero</option>
-                    <option value="Febrero">Febrero</option>
-                    <option value="Marzo">Marzo</option>
-                    <option value="Abril">Abril</option>
-                    <option value="Mayo">Mayo</option>
-                    <option value="Junio">Junio</option>
-                    <option value="Julio">Julio</option>
-                    <option value="Agosto">Agosto</option>
-                    <option value="Septiembre">Septiembre</option>
-                    <option value="Octubre">Octubre</option>
-                    <option value="Noviembre">Noviembre</option>
-                    <option value="Diciembre">Diciembre</option>
-                </select>
-            </div>
-
-            <div id="reporteMsg" style="margin-bottom: 1rem; font-size: 0.9rem;"></div>
-
-            <div style="display: flex; gap: 1rem;">
-                <button class="btn btn-outline" onclick="cerrarModal('modalReporte')" style="flex: 1;">Cancelar</button>
-                <button class="btn btn-primary" id="btnConfirmReporte" style="flex: 2;">Generar e Imprimir</button>
-            </div>
-        </div>
+  <div id="lightboxModal" aria-hidden="true" hidden>
+    <div class="modal-backdrop" data-close-modal="lightbox"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+      <button id="lightboxClose" type="button" aria-label="Cerrar visor de foto">&times;</button>
+      <button id="lightboxPrev" type="button" aria-label="Foto anterior">&#8249;</button>
+      <img id="lightboxImg" src="" alt="">
+      <button id="lightboxNext" type="button" aria-label="Foto siguiente">&#8250;</button>
+      <div class="lightbox-meta">
+        <span id="lightboxTag"></span>
+        <h2 id="lightboxTitle"></h2>
+        <p id="lightboxCaption"></p>
+        <span id="lightboxCounter"></span>
+      </div>
     </div>
+  </div>
 
-    <script>
-        document.getElementById('btnReporte').onclick = () => {
-            document.getElementById('modalReporte').style.display = 'flex';
-        };
-
-        document.getElementById('btnConfirmReporte').onclick = async () => {
-            const mes = document.getElementById('selectMesReporte').value;
-            const btn = document.getElementById('btnConfirmReporte');
-            const msg = document.getElementById('reporteMsg');
-
-            msg.textContent = `⏳ Cargando ranking de ${mes}...`;
-            msg.style.color = "var(--primary)";
-            btn.disabled = true;
-
-            try {
-                const res = await fetch(`${API_URL}?action=getMonthlyRankings&mes=${mes}`, {
-                    mode: 'cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-                });
-                const data = await res.json();
-
-                if (data.length === 0) {
-                    msg.textContent = `❌ No hay registros para el mes de ${mes}.`;
-                    msg.style.color = "var(--accent)";
-                    btn.disabled = false;
-                    return;
-                }
-
-                // Poblar tabla de impresión
-                const body = document.getElementById('printBody');
-                body.innerHTML = "";
-                data.forEach((item, index) => {
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = `
-                        <td>${index + 1}°</td>
-                        <td style="font-weight: bold;">${item.Apellido}, ${item.Nombre}</td>
-                        <td>${item.DNI}</td>
-                        <td>${item.Arma} (${item.Calibre})</td>
-                        <td style="text-align: right; font-weight: bold;">${item.totalScore} pts</td>
-                    `;
-                    body.appendChild(tr);
-                });
-
-                document.getElementById('printHeader').textContent = `Ranking Torneo Anual 2026 - Mes: ${mes}`;
-
-                const now = new Date();
-                const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
-                document.getElementById('printDate').textContent = now.toLocaleDateString('es-ES', dateOptions);
-
-                msg.textContent = "✅ Listo para imprimir.";
-                msg.style.color = "var(--primary)";
-
-                // Disparar impresión
-                window.print();
-
-                cerrarModal('modalReporte');
-            } catch (e) {
-                console.error(e);
-                msg.textContent = "❌ Error al recuperar datos.";
-                msg.style.color = "var(--accent)";
-            } finally {
-                btn.disabled = false;
-            }
-        };
-    </script>
-
-    <footer>
-        © DH2026 - Desarrollado ad honorem por Daniel Hornos para el Club SITAS
-    </footer>
+  <script src="data/torneo2026.js"></script>
+  <script src="assets/app.js"></script>
 </body>
-
-
 </html>
