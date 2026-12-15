@@ -726,7 +726,9 @@
         if (podio) {
             var podioSrc = getSafeImagePath(podio.file);
             if (dom.podiumPhotoImg && podioSrc) {
-                dom.podiumPhotoImg.src = podioSrc;
+                if (dom.podiumPhotoImg.getAttribute("src") !== podioSrc) {
+                    dom.podiumPhotoImg.src = podioSrc;
+                }
                 dom.podiumPhotoImg.alt = podio.title || "Podio Oficial Torneo SITAS 2026";
             }
             if (dom.podiumPhotoTitle && podio.title) {
@@ -741,7 +743,9 @@
         if (cierre) {
             var cierreSrc = getSafeImagePath(cierre.file);
             if (dom.closingPhotoImg && cierreSrc) {
-                dom.closingPhotoImg.src = cierreSrc;
+                if (dom.closingPhotoImg.getAttribute("src") !== cierreSrc) {
+                    dom.closingPhotoImg.src = cierreSrc;
+                }
                 dom.closingPhotoImg.alt = cierre.title || "Cierre y entrega de diplomas Torneo SITAS 2026";
             }
             if (dom.closingPhotoTitle && cierre.title) {
